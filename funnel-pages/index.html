@@ -25,8 +25,29 @@ src="https://www.facebook.com/tr?id=1057475448873422&ev=PageView&noscript=1"/></
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<!-- Typeform popup styles (required for the popup to render) -->
-<link rel="stylesheet" href="https://embed.typeform.com/next/css/popup.css">
+<!-- Registration modal (replaced Typeform, Nov 2026) -->
+<style>
+.reg-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-start;justify-content:center;z-index:9999;overflow-y:auto;padding:24px 12px}
+.reg-overlay.open{display:flex}
+.reg-modal{position:relative;width:100%;max-width:520px;margin:auto 0}
+.reg-modal .formcard{padding:28px 22px}
+.reg-close{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+.reg-modal h3{margin-bottom:6px;padding-right:28px}
+.reg-modal .reg-intro{color:var(--muted);font-size:15px;margin-bottom:18px}
+.reg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field select{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:16px;padding:14px;font-family:var(--font-body);appearance:auto}
+.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,196,0,.15)}
+.field .hint{color:var(--muted);font-size:13px;margin-top:4px}
+.reg-choices{display:flex;flex-direction:column;gap:8px}
+.reg-choices label{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--text);font-size:15px;font-weight:500;text-transform:none;letter-spacing:0;margin:0}
+.reg-choices input{width:auto;accent-color:var(--accent)}
+.reg-consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5;margin:6px 0 16px}
+.reg-consent input{width:auto;margin-top:4px;accent-color:var(--accent)}
+.reg-error{color:#ff6b6b;font-size:14px;margin-bottom:12px;display:none}
+.reg-modal .btn{width:100%;text-align:center}
+.reg-modal .btn[disabled]{opacity:.6;cursor:wait}
+@media(max-width:480px){.reg-row{grid-template-columns:1fr;gap:0}}
+</style>
 </head>
 <body>
 
@@ -135,6 +156,74 @@ src="https://www.facebook.com/tr?id=1057475448873422&ev=PageView&noscript=1"/></
   </div>
 </section>
 
+<!-- ===== Registration modal (replaced Typeform IjOr8yfc, Nov 2026) ===== -->
+<div class="reg-overlay" id="regOverlay" aria-hidden="true">
+  <div class="reg-modal" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+    <div class="formcard">
+      <button type="button" class="reg-close" id="regClose" aria-label="Close">&times;</button>
+
+      <form id="regForm" novalidate>
+        <h3 id="regTitle">Claim Your Free Seat</h3>
+        <p class="reg-intro">Live AI Masterclass for Realtors &middot; <span data-webinar-date>July 28 at 12 PM EDT</span></p>
+
+        <div class="reg-row">
+          <div class="field"><label for="regFirst">First name</label><input id="regFirst" name="firstName" autocomplete="given-name" required></div>
+          <div class="field"><label for="regLast">Last name</label><input id="regLast" name="lastName" autocomplete="family-name"></div>
+        </div>
+        <div class="field">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" name="email" type="email" autocomplete="email" required>
+          <p class="hint">We'll send the Zoom link and details here.</p>
+        </div>
+        <div class="field">
+          <label for="regPhone">Phone</label>
+          <input id="regPhone" name="phone" type="tel" autocomplete="tel" required>
+          <p class="hint">We'll text you a reminder when we go live.</p>
+        </div>
+        <div class="field">
+          <label>Are you a licensed real estate agent?</label>
+          <div class="reg-choices">
+            <label><input type="radio" name="licensed" value="Yes" required> Yes</label>
+            <label><input type="radio" name="licensed" value="No"> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="regGci">What's your annual GCI?</label>
+          <select id="regGci" name="gci" required>
+            <option value="">Select one</option>
+            <option>$0-$150K</option>
+            <option>$150K-$300K</option>
+            <option>$300K-$500K</option>
+            <option>$500K+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="regAi">How are you currently using AI in your business?</label>
+          <select id="regAi" name="aiUsage" required>
+            <option value="">Select one</option>
+            <option>I use ChatGPT sometimes</option>
+            <option>I'm not using AI yet</option>
+            <option>I already use Claude, but I want to get better.</option>
+            <option>I have a VA or assistant</option>
+          </select>
+        </div>
+        <label class="reg-consent">
+          <input type="checkbox" name="consent" id="regConsent" required>
+          <span>Yes, I agree to receive communications from SalesGenius. By submitting this form, I consent to SalesGenius contacting me via email and SMS with free trainings, resources, and information to help grow my real estate business. Message frequency varies. Reply STOP or unsubscribe at any time. <a href="https://salesgenius.co/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> &middot; <a href="https://salesgenius.co/terms-of-use" target="_blank" rel="noopener">Terms</a>.</span>
+        </label>
+        <p class="reg-error" id="regError"></p>
+        <button type="submit" class="btn" id="regSubmit">Save My Free Seat &rarr;</button>
+      </form>
+
+      <div id="regNotFit" style="display:none">
+        <h3>Sorry, this workshop is designed for licensed realtors only.</h3>
+        <p class="reg-intro" style="margin-top:12px">Based on your answers, this training won't be a fit for you. It's specific to real estate agent activities, and we don't want to waste your time attending something that may not be relevant.</p>
+        <p class="reg-intro">Thanks for your interest.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer class="footer">
   <div class="wrap">
     <p style="font-size:12px">This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is not endorsed by Facebook in any way. FACEBOOK is a trademark of Meta Platforms, Inc.</p>
@@ -144,7 +233,6 @@ src="https://www.facebook.com/tr?id=1057475448873422&ev=PageView&noscript=1"/></
   </div>
 </footer>
 
-<script src="https://embed.typeform.com/next/embed.js"></script>
 <script>
 /* =======================================================================
    Webinar date: fetched live from /api/webinar-date (set via n8n / curl).
@@ -195,35 +283,64 @@ function getUTMs(){
   return o;
 }
 
-// Typeform popup on every CTA (banner, hero, bottom). Built on first click so the
-// SDK is ready. Passes UTMs + Meta attribution (fbc/fbp/fbclid) into the form as
-// hidden fields. Where people land after submitting is set by the Typeform's own
-// endings, NOT here. If the SDK ever fails to load, the button opens the form in
-// a new tab with the same parameters on the query string.
+// Registration form (replaced Typeform, Nov 2026). Every CTA with data-open-tf
+// opens the modal. Submissions POST to /.netlify/functions/register, which
+// forwards to n8n -> GHL (SalesGenius sub-account, tag "ai ads webinar").
+// Routing matches the old Typeform endings:
+//   not licensed      -> "not a fit" message, no redirect
+//   GCI $0-$150K      -> /confirmation-uq (no Lead pixel, no Calendly)
+//   GCI $150K and up  -> /confirmation    (Lead pixel + Calendly)
 (function(){
-  var TF_ID = "IjOr8yfc";
-  var popup = null;
-  function ensure(){
-    if(popup) return popup;
-    if(window.tf && window.tf.createPopup){
-      popup = window.tf.createPopup(TF_ID, {
-        hidden: getUTMs(),
-        size: 90
-        // NO onSubmit redirect on purpose. The Typeform's own endings decide where
-        // people land, so qualified -> /confirmation (pixel + Calendly) and
-        // unqualified -> /confirmation-uq (neither). A redirect here fires on EVERY
-        // submit and beats the ending, which sent everyone to the qualified page.
-        // If you ever remove the redirects from the Typeform endings, put one back.
-      });
-    }
-    return popup;
-  }
-  function fallbackURL(){
-    var u=getUTMs(), q=Object.keys(u).map(function(k){return k+'='+encodeURIComponent(u[k]);}).join('&');
-    return "https://zd7oshiupbh.typeform.com/to/"+TF_ID+(q?("?"+q):"");
-  }
-  function open(e){ if(e) e.preventDefault(); var p=ensure(); if(p){ p.open(); } else { window.open(fallbackURL(),'_blank'); } }
+  var overlay=document.getElementById('regOverlay'),
+      form=document.getElementById('regForm'),
+      notFit=document.getElementById('regNotFit'),
+      err=document.getElementById('regError'),
+      btn=document.getElementById('regSubmit');
+  function open(e){ if(e) e.preventDefault(); overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; setTimeout(function(){ var f=document.getElementById('regFirst'); if(f) f.focus(); },50); }
+  function close(){ overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   document.querySelectorAll('[data-open-tf]').forEach(function(b){ b.addEventListener('click', open); });
+  document.getElementById('regClose').addEventListener('click', close);
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && overlay.classList.contains('open')) close(); });
+
+  function showErr(m){ err.textContent=m; err.style.display='block'; }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.style.display='none';
+    var fd=new FormData(form);
+    var data={
+      firstName:(fd.get('firstName')||'').trim(),
+      lastName:(fd.get('lastName')||'').trim(),
+      email:(fd.get('email')||'').trim(),
+      phone:(fd.get('phone')||'').trim(),
+      licensed:fd.get('licensed')||'',
+      gci:fd.get('gci')||'',
+      aiUsage:fd.get('aiUsage')||'',
+      consent:document.getElementById('regConsent').checked,
+      pageUrl:location.href
+    };
+    if(!data.firstName) return showErr('Please enter your first name.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) return showErr('Please enter a valid email address.');
+    if(data.phone.replace(/\D/g,'').length<10) return showErr('Please enter a valid phone number.');
+    if(!data.licensed) return showErr('Please tell us if you are a licensed real estate agent.');
+    if(!data.gci) return showErr('Please select your annual GCI.');
+    if(!data.aiUsage) return showErr('Please tell us how you are using AI right now.');
+    if(!data.consent) return showErr('Please check the box to agree to receive communications.');
+
+    var u=getUTMs(); for(var k in u){ data[k]=u[k]; }
+
+    btn.disabled=true; btn.textContent='Saving your seat...';
+    var dest = data.licensed!=='Yes' ? null : (data.gci==='$0-$150K' ? '/confirmation-uq' : '/confirmation');
+    function finish(){
+      if(!dest){ form.style.display='none'; notFit.style.display='block'; return; }
+      location.href=dest;
+    }
+    var done=false; function once(){ if(!done){ done=true; finish(); } }
+    fetch('/.netlify/functions/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})
+      .then(once).catch(once);
+    setTimeout(once, 6000); // never leave someone stuck on the form
+  });
 })();
 
 // Countdown, driven by WEBINAR.targetISO (re-reads it each tick so the live fetch applies).
